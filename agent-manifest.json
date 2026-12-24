@@ -1,0 +1,89 @@
+{
+  "brand": "MeetupWeave",
+  "networks": [
+    {
+      "name": "meetup_weave",
+      "front_man": "meetup_coordinator",
+      "hocon": "./meetup_weave.network.json",
+      "description": "Find a time, check meal coverage and split the cost for a group of 6–30.",
+      "tags": ["agentified-website", "event-planning", "community"],
+      "sample_queries": [
+        "When can the most people attend?",
+        "Does the menu cover everyone, and what will each person pay?",
+        "Ask Harborlight about equipment we could borrow for a meetup.",
+        "Save this plan as a local draft.",
+        "Lock the current plan in this browser.",
+        "Can you send invitations to all the guests?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://harborlight-2nu.pages.dev",
+    "https://lingo-bridge-271272218381.us-central1.run.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The concierge can ask listed partners a fixed public question only after consent. No private context is shared."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meetup_weave",
+    "front_man": "meetup_coordinator",
+    "available": false,
+    "reason": "Static site with a read-only browser action bridge, not an MCP server."
+  },
+  "theme": {
+    "primary": "#A8482E"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meetup_weave",
+        "front_man": "meetup_coordinator",
+        "aliases": ["meetup_weave", "meetup_coordinator"],
+        "url": "meetup_weave"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_event_brief",
+      "compute_schedule_overlap",
+      "check_dietary_plan",
+      "audit_budget_split",
+      "list_peer_directory",
+      "save_draft_plan",
+      "lock_event_plan"
+    ],
+    "effects": {
+      "read": [
+        "inspect_event_brief",
+        "compute_schedule_overlap",
+        "check_dietary_plan",
+        "audit_budget_split",
+        "list_peer_directory"
+      ],
+      "irreversible": ["save_draft_plan", "lock_event_plan"]
+    }
+  }
+}

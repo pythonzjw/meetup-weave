@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "meetup_weave",
+      "front_man": "meetup_coordinator",
+      "aliases": [
+        "meetup_weave",
+        "meetup_coordinator"
+      ],
+      "url": "meetup_weave"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

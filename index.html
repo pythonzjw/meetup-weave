@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event workbench · MeetupWeave</title>
+  <meta name="description" content="Plan a meetup for 6–30 people. Check a shared time, meal coverage and a fair split with agents that run in your browser.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap row">
+      <div class="brand"><img src="mark.svg" alt="" width="38" height="38">MeetupWeave</div>
+      <button id="library" class="plain"><svg aria-hidden="true"><use href="icons.svg#book"/></svg>Saved plans</button>
+      <div class="spacer"></div>
+      <span class="live" id="mode">Keyless mode</span>
+      <button id="settings" aria-controls="model-panel"><svg aria-hidden="true"><use href="icons.svg#settings"/></svg>Model settings</button>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <section id="workbench">
+      <div class="section-title row">
+        <h1>Event workbench</h1>
+        <div class="picker">
+          <button id="scenarios" aria-expanded="false" aria-controls="samples"><svg aria-hidden="true"><use href="icons.svg#layers"/></svg>Sample scenarios<svg class="small" aria-hidden="true"><use href="icons.svg#down"/></svg></button>
+          <div class="paper" id="samples" hidden></div>
+        </div>
+      </div>
+
+      <div class="paper hero">
+        <img src="supper.webp" width="1961" height="802" alt="" fetchpriority="high">
+        <div class="brief">
+          <span id="status">Draft</span>
+          <h2 id="title">Community Dinner</h2>
+          <div class="metadata">
+            <span><svg aria-hidden="true"><use href="icons.svg#people"/></svg><span id="guests"></span></span>
+            <span><svg aria-hidden="true"><use href="icons.svg#calendar"/></svg><span id="dates"></span></span>
+          </div>
+          <button class="compact" id="event"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg>Edit event</button>
+        </div>
+      </div>
+
+      <section class="paper schedule">
+        <div class="row">
+          <h2><svg aria-hidden="true"><use href="icons.svg#calendar"/></svg>Availability</h2>
+          <button class="plain edit" id="roster"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg>Edit guests</button>
+        </div>
+        <table id="slots" aria-label="Number of guests available at each local time"></table>
+        <div class="row heat-footer">
+          <span class="result" id="best"></span>
+          <span class="scale" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+        </div>
+      </section>
+
+      <div class="summaries">
+        <section class="paper">
+          <div class="row">
+            <h2><svg aria-hidden="true"><use href="icons.svg#leaf"/></svg>Dietary plan</h2>
+            <button class="icon" id="diet" aria-label="Edit dietary plan"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg></button>
+          </div>
+          <div id="coverage" class="stat"></div>
+          <div class="tags" id="needs"></div>
+          <p id="menu"></p>
+        </section>
+        <section class="paper">
+          <div class="row">
+            <h2><svg aria-hidden="true"><use href="icons.svg#wallet"/></svg>Budget split</h2>
+            <button class="icon" id="budget" aria-label="Edit budget split"><svg aria-hidden="true"><use href="icons.svg#edit"/></svg></button>
+          </div>
+          <div id="split" class="stat"></div>
+          <div class="meter"><div id="fill"></div></div>
+          <div class="row"><p id="cost"></p><span id="cap"></span></div>
+        </section>
+      </div>
+      <div class="row plan-buttons">
+        <span id="ready"></span>
+        <button id="save"><svg aria-hidden="true"><use href="icons.svg#save"/></svg>Save draft</button>
+        <button class="primary" id="lock"><svg aria-hidden="true"><use href="icons.svg#lock"/></svg>Lock plan</button>
+      </div>
+    </section>
+
+    <section id="agent-app">
+      <div data-ns-slot="header" hidden></div>
+      <div class="row section-title">
+        <h2>Agent studio</h2>
+        <span class="live" id="active">5 agents ready</span>
+      </div>
+      <div class="paper studio">
+        <div class="graph">
+          <button data-agent="meetup_coordinator" class="hub" data-query="Review my plan">
+            <img alt="" src="mark.svg" width="22" height="22">Coordinator
+          </button>
+          <svg class="wires" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M200 0V5Q200 22 180 22H70Q50 22 50 42V50"/>
+            <path d="M200 0V5Q200 22 180 22H170Q150 22 150 42V50"/>
+            <path d="M200 0V5Q200 22 220 22H230Q250 22 250 42V50"/>
+            <path d="M200 0V5Q200 22 220 22H330Q350 22 350 42V50"/>
+          </svg>
+          <div class="specialists">
+            <button data-agent="schedule_solver" data-query="Find the best time"><span><svg aria-hidden="true"><use href="icons.svg#calendar"/></svg></span>Schedule</button>
+            <button data-agent="dietary_planner" data-query="Check meal coverage"><span><svg aria-hidden="true"><use href="icons.svg#leaf"/></svg></span>Dietary</button>
+            <button data-agent="budget_auditor" data-query="Audit the split"><span><svg aria-hidden="true"><use href="icons.svg#wallet"/></svg></span>Budget</button>
+            <button data-agent="peer_concierge" data-query="Find a peer"><span><svg aria-hidden="true"><use href="icons.svg#globe"/></svg></span>Peers</button>
+          </div>
+        </div>
+        <div class="row tabs">
+          <button id="chat-tab" aria-controls="conversation" aria-pressed="true"><svg aria-hidden="true"><use href="icons.svg#chat"/></svg>Agent chat</button>
+          <button id="trace-tab" aria-controls="trace" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#trace"/></svg>Runtime trace</button>
+          <div class="spacer"></div>
+          <button class="icon" id="clear" aria-label="Start a new chat"><svg aria-hidden="true"><use href="icons.svg#reset"/></svg></button>
+        </div>
+        <div id="conversation" data-ns-slot="chat"><p>Connecting to the local runtime…</p></div>
+        <div id="trace" hidden>
+          <ol id="log" tabindex="0" aria-label="Runtime events, latest first"></ol>
+          <div id="catalog"></div>
+        </div>
+      </div>
+      <details class="paper firewall" id="policy">
+        <summary>
+          <span class="row">
+            <span class="shield"><svg aria-hidden="true"><use href="icons.svg#shield"/></svg></span>
+            <strong>Privacy &amp; <code>sly_data</code> firewall</strong>
+            <span class="live">Active</span><svg class="small" aria-hidden="true"><use href="icons.svg#down"/></svg>
+          </span>
+          <span id="guard-summary"></span>
+        </summary>
+        <div class="rules">
+          <p><b>Allowed to your model</b> · Chat messages and aggregate tool results only.</p>
+          <p id="allowed"></p>
+          <p><b>Blocked</b> · No guest records or private context go to the model or partners.</p>
+          <dl id="denied"></dl>
+          <button class="compact" id="contacts">Edit private contacts</button>
+          <p><b>Peers</b> · Only a preset public request after your approval. No private fields passed in either direction.</p>
+          <p id="last-contact"></p>
+        </div>
+      </details>
+      <div data-ns-slot="agents" hidden></div>
+      <dialog id="model-panel" aria-labelledby="settings-heading">
+        <div class="row"><h2 id="settings-heading">Model settings</h2>
+          <form method="dialog"><button class="icon" aria-label="Close"><svg aria-hidden="true"><use href="icons.svg#close"/></svg></button></form>
+        </div>
+        <p>Optional. Saving a setup reloads this page. Save your plan first. Private fields stay in memory and clear on reload.</p>
+        <p>Your provider receives chat messages and aggregate results. Keep personal details out of chat.</p>
+        <div data-ns-slot="settings"></div>
+      </dialog>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <dialog id="approval" aria-labelledby="review-title"></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>MeetupWeave needs JavaScript to run in your browser.</noscript>
+</body>
+</html>

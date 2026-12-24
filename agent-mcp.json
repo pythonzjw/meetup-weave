@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "meetup_weave",
+  "front_man": "meetup_coordinator",
+  "available": false,
+  "reason": "Static site with a read-only browser action bridge, not an MCP server."
+}

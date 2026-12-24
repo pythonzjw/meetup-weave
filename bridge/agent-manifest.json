@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "meetup_weave"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
